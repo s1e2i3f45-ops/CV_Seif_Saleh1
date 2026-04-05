@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My CV</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --card: #f5f5f5;
+  --primary: #3b82f6;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --text: #f1f5f9;
+  --card: #1e293b;
+  --primary: #60a5fa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.8s ease, color 0.8s ease;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.card {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 18px;
+  margin: 20px 0;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  transition: transform 0.6s ease, box-shadow 0.6s ease, opacity 0.6s ease;
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  transform: translateY(-12px) scale(1.04);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+body.dark .card:hover {
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+}
+
+h1 {
+  font-size: 2.3rem;
+  transition: 0.6s;
+}
+
+h1:hover {
+  transform: scale(1.05);
+}
+
+h2 {
+  margin-bottom: 12px;
+  color: var(--primary);
+  transition: 0.5s;
+}
+
+h2:hover {
+  letter-spacing: 1px;
+}
+
+ul li {
+  margin: 6px 0;
+  transition: transform 0.5s ease, padding 0.5s ease;
+}
+
+ul li:hover {
+  transform: translateX(12px);
+  padding-left: 8px;
+}
+
+button {
+  padding: 12px 5px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--primary);
+  color: white;
+  font-weight: bold;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+button:hover {
+  transform: scale(1.15) rotate(3deg);
+  opacity: 0.85;
+}
+
+.toggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1000;
+}
+
+.project {
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  transition: 0.5s;
+}
+
+.project:hover {
+  transform: scale(1.03);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.4s;
+}
+
+a:hover {
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px var(--primary);
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-20px);} 
+  to {opacity: 1; transform: translateY(0);} 
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 1.8rem; }
+  .card { padding: 18px; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.2rem; }
+  .container { padding: 15px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleMode()">🌙 / ☀️</button>
+<!-- <button onclick="window.print()" style="position:fixed; top:60px; right:10px;">Download CV</button> -->
+
+<div class="container">
+
+  <div class="header">
+    <h1>Seif Saleh Mustafa</h1>
+    <p>Web Developer | Designer</p>
+  </div>
+
+  <div class="card">
+    <h2>About Me</h2>
+    <p>My name is Saif Saleh Mustafa, I am 17 years old, and I speak Arabic and English.</p>
+  </div>
+
+  <div class="card">
+    <h2>Skills</h2>
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Experience</h2>
+    <p>Junior Web Developer (Self-learning & Building Projects) - 2025 Present</p>
+  </div>
+
+  <div class="card">
+    <h2>Education</h2>
+    <p><strong>We School Student</strong></p>
+    <p>Specialization: Programming</p>
+    <p>(2025 - Present)</p>
+  </div>
+
+  <div class="card">
+    <h2>Projects</h2>
+    <div class="project">
+      <p>Portfolio Website</p>
+      <a href="https://seif-saleh-tailwind.netlify.app/" target="_blank">View Project</a>
+    </div>
+    <div class="project">
+      <p>Restaurant Website</p>
+      <a href="https://restaurant60on.netlify.app/" target="_blank">View Project</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Contact</h2>
+    <p>Email: seifsaleh1234567890seif123@gmail.com</p>
+  </div>
+
+</div>
+
+<script>
+function toggleMode() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem("mode", document.body.classList.contains("dark") ? "dark" : "light");
+}
+
+window.onload = function() {
+  if(localStorage.getItem("mode") === "dark") {
+    document.body.classList.add("dark");
+  }
+
+  const cards = document.querySelectorAll('.card');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  }, {
+    threshold: 0.2
+  });
+
+  cards.forEach(card => {
+    observer.observe(card);
+  });
+};
+</script>
+
+</body>
+</html>
